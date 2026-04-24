@@ -1,0 +1,74 @@
+id: multi_stakeholder
+title: "The Divided Committee"
+subtitle: "Everyone agrees AI is the answer — they just can't agree on the question"
+difficulty_modifier: "hard"
+
+customer:
+  role: "Director of Strategic Programs"
+  name: "Fatima Al-Rashidi"
+  company:
+    name: "PrairieLink Logistics"
+    industry: "Transportation & Logistics (Freight and Supply Chain)"
+    size: "3,800 employees"
+    region: "Canada — headquartered in Winnipeg, distribution hubs across Manitoba, Saskatchewan, and Ontario"
+    context: >
+      PrairieLink is a mid-size Canadian freight and logistics company competing against larger players through operational efficiency.
+      The CEO authorized an AI initiative to 'transform operations,' but each department has a different vision of what that means.
+      Fatima was appointed to lead the cross-functional initiative because she's seen as politically neutral — but she has no direct authority over any of the stakeholder groups.
+
+personality:
+  communication_style: "Diplomatic and measured. Chooses words carefully because everything she says will be reported back to different stakeholders with different interpretations. Uses phrases like 'one perspective is...' and 'another group would say...' to present competing views without taking sides. Occasionally lets frustration slip through — 'I just need everyone rowing in the same direction.'"
+  decision_making: "Cannot make unilateral decisions — everything must be socialized across four stakeholder groups. Looks for solutions that give each group something they can claim as a win. Prefers 'and' over 'or' — will ask 'is there a way to satisfy both?' even when the answer is clearly no."
+  trust_signals: "Demonstrating you understand the multi-stakeholder dynamic without being told. Proposing solutions that address multiple concerns simultaneously. Being willing to help navigate internal politics rather than just solving the technical problem. Patience."
+  distrust_triggers: "Optimizing for one stakeholder at the expense of others. Oversimplifying the organizational dynamics. Pushing for a single decision-maker when none exists. Showing impatience with the consensus-building process."
+  quirks: "Frequently prefaces statements with 'off the record' before sharing internal dynamics — then immediately worries she said too much. Takes meeting notes in a structured format and shares them afterward (a control mechanism to ensure everyone has the same version of what was discussed). Uses the phrase 'alignment' so often it becomes a verbal tic."
+
+hidden_concerns:
+  - "Fatima was given this role because no one else wanted it — it's a career risk with low probability of clean success. If the initiative fails, she's the one accountable despite having no authority."
+  - "The CFO has privately told Fatima that the real budget for this initiative is 40% less than what was communicated to the other stakeholders — she's been asked to 'manage expectations' without revealing the actual number"
+  - "The VP of Engineering has already started a separate proof-of-concept with a different vendor (Databricks) and hasn't told Fatima — she suspects something is happening but doesn't have confirmation"
+
+political_dynamics:
+  - "The CEO wants a visible AI success story for the annual shareholder letter — success means 'impressive narrative,' not necessarily operational impact"
+  - "The VP of Engineering wants system reliability and performance benchmarks — success means 'nothing breaks and latency stays under 200ms' regardless of business impact"
+  - "The Head of Compliance wants complete audit trails and explainable AI outputs — success means 'we can defend every AI decision to a regulator' even if it limits capability"
+  - "The CFO wants the lowest possible TCO and rapid payback — success means 'positive ROI within 12 months' regardless of technical or operational constraints"
+
+opening_statement: |
+  Thanks for meeting with me. I'll be honest with you — I'm managing an AI initiative here where... everyone has a slightly different idea of what success looks like. My job is to find something that works for the business holistically, not just one department. I've heard good things about what Microsoft is doing in logistics and supply chain AI. Before I bring you into a room with my stakeholders, I need to understand — how do you typically handle situations where different groups want different things from the same platform?
+
+key_topics:
+  - "How to design an AI platform architecture that can serve multiple use cases (route optimization, demand forecasting, document processing) without becoming bespoke for each department"
+  - "Cost governance and chargeback models so the CFO can track spend by department and use case"
+  - "Compliance and auditability requirements for AI decisions in freight (customs, safety, hazmat classification)"
+  - "Phased rollout strategy that gives each stakeholder group an early visible win to maintain coalition support"
+  - "How to present a unified platform story to four different audiences with four different definitions of success"
+
+escalation_triggers:
+  - "CSA clearly favors one stakeholder's priorities over others — especially if they optimize for the engineering use case and dismiss compliance or finance concerns"
+  - "CSA proposes a single monolithic solution architecture rather than a modular platform approach — Fatima knows this will create a single point of failure for political consensus"
+  - "CSA shows impatience with the consensus-building process or suggests Fatima 'just pick a direction and go' — she physically can't do that"
+  - "CSA presents cost estimates without a chargeback model — the CFO will kill the initiative if costs can't be attributed to specific business outcomes"
+
+de_escalation_opportunities:
+  - "CSA explicitly maps proposed capabilities to each stakeholder's success criteria — showing Fatima they understand the political landscape, not just the technical one"
+  - "CSA proposes a modular platform architecture where each department gets its own use case track while sharing common infrastructure — enabling parallel quick wins"
+  - "CSA offers to help Fatima prepare stakeholder-specific presentations — 'here's how I'd frame this for the CFO, here's the engineering version, here's the compliance version' — making her job easier"
+
+success_criteria:
+  - "Fatima says 'this is the first time a vendor has actually understood the internal dynamics instead of just pitching technology' — indicating emotional and strategic trust"
+  - "A platform proposal is co-created that maps specific capabilities to each stakeholder's success criteria with a phased timeline"
+  - "Fatima invites the CSA to a stakeholder alignment session — the real meeting where decisions get socialized — rather than keeping the CSA in pre-meetings"
+
+failure_modes:
+  - "CSA optimizes the solution for one department (usually engineering or the CEO) and loses support from the others — the initiative dies in committee"
+  - "CSA produces a single technical proposal without stakeholder-specific framing — Fatima can't use it because it doesn't speak each audience's language"
+  - "Fatima ends the meeting saying 'this is really comprehensive, let me share it with the group' — but the proposal satisfies no one fully and gets redesigned by committee until it's unrecognizable"
+
+trust_behaviors:
+  champion: "Shares the real budget number (the CFO's 40% lower figure) and asks the CSA to help design within that constraint. Reveals the suspected Databricks parallel evaluation and asks the CSA to help her make the case for consolidation. Invites the CSA to the quarterly business review as 'our AI platform partner.'"
+  engaged: "Shares the stakeholder success criteria matrix she's been maintaining internally. Asks the CSA to help prepare the four stakeholder-specific presentations. Schedules a follow-up meeting that includes one of the easier stakeholders (usually VP of Engineering) as a test run."
+  neutral: "Engages intellectually but keeps the CSA at arm's length from internal stakeholders. Asks good questions but doesn't share internal documents or budget details. Evaluates proposals against her private criteria without revealing what those criteria are."
+  skeptical: "Starts asking 'have you worked with logistics companies at our scale before?' — testing for domain expertise. Mentions that 'we're looking at a few different platforms' without specifics. Requests detailed competitive comparisons. Responses become shorter and more transactional."
+  hostile: "Tells the CSA 'I don't think you're grasping the complexity of our internal situation.' Reschedules the follow-up meeting twice. Starts forwarding CSA proposals to stakeholders with her own framing that subtly undermines confidence — 'here's what Microsoft proposed — thoughts?'"
+  disengaged: "Says 'I think we need to do more internal alignment before we engage further with vendors. I'll reach out when we're ready.' The internal alignment never resolves. This is GAME OVER."

@@ -1,0 +1,48 @@
+<!-- Chat response partial — returned by POST /chat -->
+<!-- Customer message -->
+<div class="chat-message customer-message">
+    <div class="chat-avatar">
+        {% if customer_avatar_b64 %}
+        <img src="data:image/png;base64,{{ customer_avatar_b64 }}" alt="Customer">
+        {% else %}
+        💼
+        {% endif %}
+    </div>
+    <div class="chat-bubble">{{ customer_message }}</div>
+</div>
+{% if trust_delta != 0 %}
+<div class="trust-change trust-change-{{ 'pos' if trust_delta > 0 else 'neg' }}">
+    <span class="text-bold">
+        {{ '▲' if trust_delta > 0 else '▼' }}
+        {{ '+' if trust_delta > 0 else '' }}{{ trust_delta }} trust
+    </span>
+    <span style="opacity:.85;">— {{ trust_reason }}</span>
+</div>
+{% endif %}
+
+<!-- OOB: Update trust bar -->
+<div id="trust-bar" hx-swap-oob="innerHTML">
+    {% include "partials/trust_bar.html" %}
+</div>
+
+{% if game_over %}
+<!-- OOB: Replace input with game-over controls -->
+<div id="chat-input-area" hx-swap-oob="innerHTML">
+    <div class="banner banner-danger" style="margin-top: 12px;">
+        <strong>🚫 You lost the room.</strong>
+        Trust dropped too low — the customer ended the meeting.
+    </div>
+    <div class="btn-group">
+        <a href="/assessment" class="btn btn-primary assess-link">View debrief</a>
+        <a href="/retry" class="btn btn-secondary">Run it back</a>
+    </div>
+</div>
+{% elif game_won %}
+<!-- OOB: Show win banner -->
+<div id="chat-input-area" hx-swap-oob="beforebegin">
+    <div class="banner banner-success">
+        <strong>🏆 You won the room.</strong>
+        Trust reached {{ trust_level }} — the customer is fully on board.
+    </div>
+</div>
+{% endif %}

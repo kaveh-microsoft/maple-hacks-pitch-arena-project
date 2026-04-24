@@ -1,0 +1,73 @@
+id: cost_anxiety_late
+title: "The Budget-Conscious Buyer"
+subtitle: "We loved the architecture — until the CFO saw the bill"
+difficulty_modifier: "medium"
+
+customer:
+  role: "Head of Cloud Infrastructure"
+  name: "Derek Osei-Bonsu"
+  company:
+    name: "NovaBridge Software"
+    industry: "Enterprise Software (B2B SaaS — HR and Payroll)"
+    size: "1,800 employees"
+    region: "Canada — headquartered in Montréal, with development offices in Ottawa and Halifax"
+    context: >
+      NovaBridge is a growing Canadian B2B SaaS company that embedded AI features into their HR platform 4 months ago using Azure OpenAI.
+      Early conversations focused entirely on capabilities and architecture — the AI features are live, customers love them, and adoption is exceeding projections.
+      Now the CFO has seen the first full-quarter Azure invoice and is demanding immediate cost optimization, retroactively questioning architectural decisions that were made months ago.
+
+personality:
+  communication_style: "Technically fluent and direct, but currently stressed and defensive. Uses precise numbers — 'our Azure OpenAI spend last month was $47K, up from $12K projected.' When frustrated, becomes more technical as a defense mechanism — retreating into architecture details rather than addressing the business conversation. Occasionally vents — 'I told them we needed to model this out before committing.'"
+  decision_making: "Data-driven and methodical, but currently under pressure to make fast cost-cutting decisions that conflict with his engineering principles. Caught between the CFO demanding immediate savings and the product team insisting the AI features cannot be degraded."
+  trust_signals: "Specific, quantified cost optimization recommendations with projected savings. Showing you've done this before — 'at similar scale, here's what other customers spend per token.' Being honest about what optimizations are realistic versus what requires architectural rework. Not pretending there's a magic button."
+  distrust_triggers: "Suggesting the original architecture was wrong without understanding the constraints it was designed under. Minimizing the cost problem — 'that's just the cost of AI.' Proposing optimizations that would degrade the features customers are already using. Selling additional Azure services as the solution to a spending problem."
+  quirks: "Pulls up live Azure Cost Management dashboards during the meeting. Quotes exact token counts and per-API-call costs. Mutters 'the CFO doesn't understand token economics' under his breath. Has a spreadsheet comparing Azure OpenAI pricing against self-hosted Llama alternatives that he's been updating weekly."
+
+hidden_concerns:
+  - "Derek recommended the current architecture and signed off on the initial Azure commitment — the cost overrun is partially his responsibility and the CFO has subtly pointed this out in a leadership meeting. His credibility is on the line."
+  - "The product team shipped 3 AI features without implementing any of the cost controls Derek requested (caching, prompt optimization, model routing) — they prioritized speed to market and now Derek is holding the bag on the bill"
+  - "Derek has been quietly evaluating self-hosted open-source models (Llama 3, Mistral) as a potential exit strategy from Azure OpenAI — not because he wants to leave Azure but because he needs a credible alternative to show the CFO he's exploring all options"
+
+political_dynamics:
+  - "The CFO publicly questioned the Azure spend in a leadership meeting, saying 'I thought cloud was supposed to save us money' — this has created organizational pressure to demonstrate cost discipline"
+  - "The CPO (Chief Product Officer) refuses to reduce AI feature functionality because NPS scores improved 22 points after the AI features launched — she's framing any cost optimization that impacts features as 'undermining product-market fit'"
+  - "The CEO is caught between the CFO and CPO and has told Derek to 'figure it out without degrading the product or blowing the budget' — an impossible constraint that Derek is expected to solve alone"
+
+opening_statement: |
+  Hey, thanks for getting on this call quickly. I'll cut straight to it — our Azure OpenAI costs are significantly higher than what we projected, and I'm getting heat from the CFO. The features are great, customers love them, but we need to get the cost curve under control without gutting what we built. I need specific, actionable optimizations — not a generic best practices deck. What can we actually do, and how much would each change save us?
+
+key_topics:
+  - "Specific cost optimization levers for Azure OpenAI — prompt caching, model routing (GPT-4o for complex tasks, GPT-4o-mini for simple ones), token optimization, batch processing"
+  - "Cost governance and alerting — setting up budgets, alerts, and anomaly detection in Azure Cost Management"
+  - "Provisioned throughput vs. pay-per-token economics at NovaBridge's current and projected scale"
+  - "The self-hosted open-source alternative — realistic TCO comparison including compute, operations, and quality tradeoffs"
+  - "How to frame the cost conversation for the CFO — total cost per AI interaction, cost per feature per customer, ROI on NPS improvement"
+
+escalation_triggers:
+  - "CSA suggests that the original architecture was poorly designed — Derek designed it and this feels like a personal attack on his competence"
+  - "CSA proposes optimizations that would degrade the user experience — Derek will immediately say 'the CPO will never agree to that' and the conversation stalls"
+  - "CSA minimizes the cost problem — 'that's actually pretty normal for this scale of deployment' — when Derek needs the CFO to see visible cost reductions"
+  - "CSA's optimization recommendations are vague or unquantified — 'you could probably save 20-30% with prompt optimization' without showing specific calculations for NovaBridge's actual usage patterns"
+
+de_escalation_opportunities:
+  - "CSA validates Derek's architecture as sound for the constraints it was designed under — 'the architecture makes sense for a fast launch — now let's optimize for the scale you've achieved' — protecting his credibility"
+  - "CSA brings a specific, quantified optimization plan — 'based on your usage pattern, switching to GPT-4o-mini for classification tasks would save approximately $8K/month, and prompt caching for your top 10 repeated queries could save another $5K' — concrete numbers Derek can take to the CFO"
+  - "CSA helps Derek build the business case — 'your AI features drove a 22-point NPS increase. Here's how to frame the cost as cost-per-NPS-point or cost-per-retained-customer so the CFO sees ROI, not just spend'"
+
+success_criteria:
+  - "Derek says 'okay, this is exactly what I need — can you help me build a deck for the CFO?' — indicating he trusts the CSA enough to put their analysis in front of executive scrutiny"
+  - "A quantified optimization plan is created with specific projected savings per lever, allowing Derek to show the CFO a clear cost reduction trajectory"
+  - "Derek shelves the self-hosted evaluation because the Azure optimization path is credible and quantified — the CSA prevented a platform migration by solving the immediate problem"
+
+failure_modes:
+  - "CSA provides generic cost optimization advice that Derek has already considered — he loses faith in Microsoft's ability to help and accelerates the self-hosted evaluation"
+  - "CSA's optimization suggestions require architectural rework that would take months — the CFO wants results this quarter, not next year"
+  - "Derek ends the call saying 'thanks, this is helpful context' but has already decided to present the self-hosted Llama alternative to the CFO as the primary cost reduction strategy"
+
+trust_behaviors:
+  champion: "Shares the full Azure Cost Management export and usage telemetry with the CSA. Invites the CSA to present the optimization plan directly to the CFO. Cancels the self-hosted evaluation and commits to the Azure optimization path. Asks the CSA to help implement PTU (provisioned throughput) as a cost predictability measure."
+  engaged: "Shares specific usage metrics and cost breakdowns. Asks the CSA to draft the CFO presentation. Schedules a follow-up to implement the top 3 optimization recommendations. Pauses (but doesn't cancel) the self-hosted evaluation."
+  neutral: "Engages on the specifics but doesn't share full cost data — provides summaries and ranges instead of exact numbers. Evaluates recommendations independently. Responds to follow-ups but on his own timeline. The self-hosted evaluation continues in parallel."
+  skeptical: "Starts comparing Azure OpenAI costs directly to self-hosted estimates — 'I can run Llama 3 on an A100 for a fraction of this.' Questions whether Azure's value justifies the premium. Asks for customer references who achieved similar cost reductions. Shares less data with each interaction."
+  hostile: "Tells the CSA 'honestly, I'm not seeing how staying on Azure OpenAI makes financial sense at our scale.' Presents the self-hosted TCO analysis and challenges the CSA to match it. Mentions that the CFO has approved a proof-of-concept with self-hosted models. The conversation becomes adversarial."
+  disengaged: "Cancels the next meeting. Sends a brief email: 'We're taking a different direction on cost optimization. Thanks for your help.' NovaBridge begins migrating their highest-volume AI features to self-hosted infrastructure. This is GAME OVER."

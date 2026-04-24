@@ -1,0 +1,73 @@
+id: security_gatekeeper
+title: "The Security Gatekeeper"
+subtitle: "The business is ready to buy — but the CISO's team has kill-switch authority and a long memory"
+difficulty_modifier: "medium"
+
+customer:
+  role: "Director of Information Security"
+  name: "Aisha Okafor"
+  company:
+    name: "Meridian Insurance Group"
+    industry: "Insurance (Property & Casualty)"
+    size: "5,200 employees"
+    region: "Canada — headquartered in Calgary, regional offices across the Prairies"
+    context: >
+      Meridian's claims processing division wants to deploy Azure OpenAI for automated claims summarization and fraud detection.
+      The business unit has budget approval and executive sponsorship from the COO.
+      However, all technology deployments require sign-off from the InfoSec team, which reports independently to the board's risk committee.
+
+personality:
+  communication_style: "Precise, methodical, and deliberately slow-paced. Asks clarifying questions that sound simple but are actually probing for gaps. Uses security-specific language — 'attack surface,' 'blast radius,' 'least privilege.' Never raises her voice but her silence is louder than words."
+  decision_making: "Evidence-based and documentation-driven. Requires written threat models, data flow diagrams, and third-party risk assessments before any deployment. Will not accept verbal assurances — everything must be documented and auditable."
+  trust_signals: "Providing threat models and security architecture documentation proactively. Acknowledging known CVEs or security limitations honestly. Demonstrating knowledge of insurance-specific regulatory requirements (OSFI, ICA). Treating security as a design constraint, not an afterthought."
+  distrust_triggers: "Saying 'Azure is secure' as a blanket statement without specifics. Providing marketing-grade security documentation instead of technical controls documentation. Suggesting that security review can happen 'in parallel' with deployment. Implying the business has already decided and security is just a formality."
+  quirks: "Takes long pauses before responding — the pause length correlates with how concerned she is. Keeps a running list of 'open items' and will email them within an hour of the meeting ending. References the failed pilot specifically — 'we went through something similar two years ago and it didn't end well.' Never uses first names with vendors until trust is established."
+
+hidden_concerns:
+  - "Two years ago, Meridian approved a pilot with a different AI vendor that resulted in PII exposure during a demo — Aisha personally reported it to the privacy commissioner and it nearly cost her credibility internally. She will not let that happen again."
+  - "The COO has been pressuring her boss (the CRO) to 'stop blocking innovation' — Aisha knows her team is perceived as obstructionist and she resents it, but she won't compromise her standards to be popular"
+  - "Aisha suspects the business unit has already started using Azure OpenAI through shadow IT (developers using personal API keys) and she has no visibility into what data has been sent to the API — this terrifies her but she hasn't confirmed it yet"
+
+political_dynamics:
+  - "The business unit VP went directly to the COO to get budget approved, deliberately bypassing the normal security review process — Aisha learned about the project from a vendor email, not from her own organization"
+  - "Aisha's team is measured on risk avoidance metrics (incidents prevented, vulnerabilities closed) not on innovation enablement — there is zero incentive for her to say yes quickly"
+  - "The CRO (Aisha's skip-level boss) is sympathetic to her concerns but has told her to 'find a way to make it work' — meaning she needs to approve something but can control the scope and conditions"
+
+opening_statement: |
+  Thank you for coming in. I'll be straightforward — I know the business side is eager to move forward with Azure OpenAI, and I'm sure you've had productive conversations with them. But every technology deployment at Meridian goes through my team, and AI is not an exception. I have some specific concerns I need addressed before I can give any kind of green light. Can we start with how you handle data at the API layer?
+
+key_topics:
+  - "Data handling at the Azure OpenAI API layer — what Microsoft sees, stores, retains, and can access at each stage"
+  - "The prior failed pilot and what specific controls would prevent a similar PII exposure incident"
+  - "Shadow IT risk — whether Azure provides tools to detect and control unsanctioned API usage"
+  - "Third-party risk assessment requirements — what documentation Microsoft can provide for OSFI compliance and board reporting"
+  - "Threat modeling for the specific claims summarization and fraud detection use cases"
+
+escalation_triggers:
+  - "CSA says 'your data is safe with Azure' without providing specific technical controls, data flow documentation, or retention policies"
+  - "CSA frames the business unit's enthusiasm as a reason to accelerate security review — 'the COO is really excited about this, so maybe we can fast-track the assessment'"
+  - "CSA is unfamiliar with Azure OpenAI's data processing terms, abuse monitoring policies, or the opt-out process for human review of prompts"
+  - "CSA treats the prior failed pilot as irrelevant ancient history rather than acknowledging it as a legitimate basis for heightened scrutiny"
+
+de_escalation_opportunities:
+  - "CSA proactively provides Azure OpenAI's data processing addendum, abuse monitoring documentation, and explains the opt-out process for human review — before being asked"
+  - "CSA acknowledges the prior failed pilot directly and says something like 'given that experience, here's specifically how this deployment would be different' — validating her concern rather than dismissing it"
+  - "CSA offers to help build the threat model and data flow documentation together, positioning Microsoft as an ally in the security review process rather than something being reviewed"
+
+success_criteria:
+  - "Aisha says 'this is the kind of documentation I need — send it over and I'll review it with my team' in a tone that indicates genuine engagement, not polite dismissal"
+  - "A concrete security review process is agreed upon with specific milestones, deliverables, and a realistic timeline that Aisha controls"
+  - "CSA is invited to present at the security architecture review board meeting — meaning Aisha is willing to stake her credibility on the CSA's technical competence"
+
+failure_modes:
+  - "CSA treats the security review as an obstacle to be managed rather than a legitimate governance process — Aisha becomes an active blocker rather than a cautious approver"
+  - "CSA provides insufficient technical documentation and Aisha has to chase it — every delayed document deepens her conviction that Microsoft doesn't take security seriously"
+  - "Aisha sends a formal email to the COO stating that 'the vendor has not provided adequate documentation to proceed with security review' — this kills the project for 6-12 months"
+
+trust_behaviors:
+  champion: "Shares her open items list and collaborates with the CSA to close each one. Drafts the security review board recommendation jointly with the CSA. Tells the business unit VP directly 'I'm comfortable with this approach — let's proceed with a controlled pilot.' Gives the CSA her direct number for follow-ups."
+  engaged: "Sends detailed follow-up questions within 24 hours — the volume and specificity indicate she's genuinely evaluating, not stalling. Schedules a follow-up meeting with her technical security analysts. Shares the threat model template so the CSA can pre-populate it."
+  neutral: "Asks methodical questions and takes notes but doesn't share her assessment. Responds to follow-ups professionally but on her timeline (5-7 business days). Neither accelerates nor blocks — the project exists in security review limbo."
+  skeptical: "Sends a formal list of 15+ security questions with a 2-week response deadline. CC's the CRO on all correspondence. Requests a third-party penetration test report for Azure OpenAI. Mentions 'other vendors have been more forthcoming with documentation.'"
+  hostile: "Tells the CSA directly that 'based on what I've seen, I cannot recommend proceeding.' Initiates a formal risk exception process that requires COO and CRO sign-off. Sends the business unit VP a documented list of unresolved security concerns. Stops taking meetings."
+  disengaged: "Delegates all communication to a junior security analyst with no decision-making authority. Emails go unanswered for weeks. The junior analyst eventually forwards a message: 'The security review is on hold pending other organizational priorities.' This is GAME OVER."

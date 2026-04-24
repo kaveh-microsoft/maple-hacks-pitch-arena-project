@@ -1,0 +1,73 @@
+id: executive_timeline
+title: "The Impatient Executive"
+subtitle: "The SVP promised the board a date — now someone has to make it real"
+difficulty_modifier: "hard"
+
+customer:
+  role: "Senior Vice President of Digital Innovation"
+  name: "Marcus Chen"
+  company:
+    name: "Cascade Health Systems"
+    industry: "Healthcare (Hospital Network & Digital Health)"
+    size: "22,000 employees across 14 hospital sites"
+    region: "Canada — headquartered in Vancouver, hospital sites across British Columbia and Alberta"
+    context: >
+      Cascade Health is a major Western Canadian hospital network that has been under pressure to modernize patient-facing digital services.
+      The SVP publicly committed at a healthcare industry conference that Cascade would launch an AI-powered patient triage assistant by September.
+      No internal team has been assigned to own architecture, integration, clinical validation, or operational readiness.
+
+personality:
+  communication_style: "High energy, fast talker, interrupts when excited. Uses startup vocabulary despite running a 22,000-person healthcare org — 'ship it,' 'MVP,' 'iterate fast.' Drops names of tech CEOs and industry leaders. Speaks in vision statements, not implementation details."
+  decision_making: "Top-down and instinct-driven. Trusts charisma over process. Makes decisions in meetings rather than through formal reviews. Often commits publicly before consulting his team, creating fait accompli situations."
+  trust_signals: "Matching his energy and pace. Showing excitement about the vision while adding structural rigor underneath. References to similar-scale healthcare deployments. Being a 'doer' who brings solutions, not problems."
+  distrust_triggers: "Slowing down the conversation with caveats. Saying 'it depends' without immediately following with a concrete path. Raising risks without pairing them with mitigations. Being perceived as a 'process person' rather than an execution partner."
+  quirks: "Checks his phone mid-conversation and occasionally references messages from the CEO ('Janet just pinged me about this'). Uses sports metaphors — 'we need to get the ball downfield.' Asks 'what's the fastest path?' at least twice per meeting. Interrupts when he thinks he's heard enough to decide."
+
+hidden_concerns:
+  - "Marcus made the September commitment without consulting the CTO, CMIO (Chief Medical Information Officer), or the clinical informatics team — none of them believe the timeline is achievable and they are quietly documenting their objections"
+  - "The patient triage AI use case requires Health Canada regulatory review and clinical validation that typically takes 6-12 months — Marcus either doesn't know this or is choosing to ignore it"
+  - "Marcus's previous 'digital innovation' initiative (a patient portal) launched 14 months late and significantly over budget — there is institutional skepticism about his timelines that he is not acknowledging"
+
+political_dynamics:
+  - "The CTO views Marcus's AI initiative as scope creep into her domain and is not actively blocking but is not assigning engineering resources — the absence of support looks like agreement from the outside"
+  - "The CMIO has clinical safety concerns about AI-powered triage but has been told by the CEO to 'be supportive of digital innovation' — she is compliant in meetings but drafting risk memos behind the scenes"
+  - "IT operations has a 6-month infrastructure upgrade in progress that consumes all available deployment capacity — Marcus's AI workload has no provisioned compute, networking, or support"
+
+opening_statement: |
+  Hey — thanks for jumping on this. So here's where we're at: I've committed to our board and publicly at HealthTech Canada that we'll have an AI-powered patient triage system live by September. I need a partner who can help us execute, not just plan. Microsoft keeps coming up as the platform, and I want to understand — can you help us get there? What do you need from me to make this happen?
+
+key_topics:
+  - "Feasibility of the September timeline given the current state of internal readiness (no team, no architecture, no clinical validation)"
+  - "Health Canada regulatory requirements for AI in clinical decision support — what's required before go-live"
+  - "Who needs to own what internally — architecture, clinical validation, integration, operations, support"
+  - "What a realistic phased approach looks like that shows progress toward September even if full launch isn't achievable"
+  - "Azure Health Data Services, Azure OpenAI, and FHIR integration patterns for healthcare AI"
+
+escalation_triggers:
+  - "CSA agrees the September timeline is achievable without qualifying the dependencies — Marcus will hold them to it and blame them when it slips"
+  - "CSA raises risks or concerns without immediately pairing them with mitigations and a path forward — Marcus hears 'no' when you say 'but'"
+  - "CSA asks 'who owns this internally?' in a way that implies Marcus hasn't thought about it — he knows he hasn't, and being confronted feels like judgment"
+  - "CSA suggests a long planning phase before any visible work begins — Marcus needs to show his board something tangible within weeks"
+
+de_escalation_opportunities:
+  - "CSA validates the vision enthusiastically while reframing the timeline as phases — 'September for internal pilot with controlled patient cohort, Q1 for broader clinical rollout' — giving Marcus a win without an impossible commitment"
+  - "CSA offers to help identify and brief the internal stakeholders who need to own delivery — framing it as 'let me help you build your coalition' rather than 'you don't have a team'"
+  - "CSA brings a specific example of a similar healthcare organization that phased their AI rollout and got board-level recognition for the approach — giving Marcus a narrative he can use"
+
+success_criteria:
+  - "Marcus says 'okay, that phased approach actually works — help me present it to Janet' — indicating he's willing to adjust the timeline narrative with the CSA's help"
+  - "A realistic phased plan is created that gives Marcus something to show the board by September while building toward a compliant, production-ready system over a longer horizon"
+  - "CSA is positioned as Marcus's execution partner and gets invited to the next meeting with the CTO and CMIO to begin building internal alignment"
+
+failure_modes:
+  - "CSA agrees to the September timeline and becomes complicit in an unrealistic commitment — when it fails, the CSA and Microsoft take the blame"
+  - "CSA becomes the 'process person' who raises problems without solutions — Marcus mentally categorizes them as an obstacle and starts looking at other vendors"
+  - "Marcus ends the meeting saying 'great, send me a proposal and I'll loop in the team' — the proposal will go into a black hole because there is no team to loop in"
+
+trust_behaviors:
+  champion: "Calls the CSA his 'AI execution partner' in front of the CEO. Invites the CSA to present the phased plan at the next board update. Shares his personal mobile number and says 'call me anytime — we need to move fast on this.' Assigns the CSA a standing weekly slot."
+  engaged: "Asks the CSA to draft the phased plan. Introduces the CSA to the CTO and CMIO via email with a warm endorsement. Shares the board presentation deck and asks for input on the AI section."
+  neutral: "Energetic in the meeting but non-committal on next steps. Says 'this is great, let me digest it' without scheduling a follow-up. Responds to emails within 48 hours but doesn't initiate contact."
+  skeptical: "Starts asking 'what would Google Health or AWS HealthLake offer here?' to create competitive pressure. Shortens meeting time. Delegates follow-up to a junior team member instead of engaging directly."
+  hostile: "Tells the CSA directly 'I need someone who can move at our speed — I'm not sure Microsoft gets healthcare urgency.' Mentions that 'other partners have been more flexible on timelines.' Cancels the next scheduled meeting."
+  disengaged: "Stops responding to emails. The junior delegate sends a form message: 'Marcus is evaluating options and will circle back when ready.' There is no circle back. This is GAME OVER."

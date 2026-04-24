@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Pitch Arena — Live{% endblock %}
+
+{% block content %}
+<!-- Loading overlay (hidden until navigating to assessment) -->
+<div id="loading-overlay" class="loading-overlay" style="display:none;">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analyzing your performance...</div>
+        <div class="loading-subtext">Reviewing conversation, trust trajectory, and key moments</div>
+    </div>
+</div>
+
+<!-- Header -->
+<div class="sim-header">
+    <h3>Meeting with {{ customer_name }}</h3>
+    <div class="caption">{{ customer_role }} · {{ company_name }}</div>
+    <span class="difficulty-badge difficulty-badge-{{ difficulty }}">{{ difficulty_icon }} {{ difficulty_label }}</span>
+</div>
+
+<!-- Trust bar -->
+<div id="trust-bar">
+    {% include "partials/trust_bar.html" %}
+</div>
+
+<hr class="divider">
+
+<!-- Win / Game-over banners -->
+{% if game_won %}
+<div class="banner banner-success">
+    <strong>🏆 You won the room.</strong>
+    Trust reached {{ trust_level }} — the customer is fully on board.
+    Keep talking or view your debrief.
+</div>
+<div class="btn-group">
+    <a href="/assessment" class="btn btn-primary assess-link">View debrief</a>
+    <span></span>
+</div>
+{% endif %}
+
+{% if game_over %}
+<div class="banner banner-danger">
+    <strong>🚫 You lost the room.</strong>
+    Trust dropped too low — the customer ended the meeting.
+</div>
+<div class="btn-group">
+    <a href="/assessment" class="btn btn-primary assess-link">View debrief</a>
+    <a href="/retry" class="btn btn-secondary">Run it back</a>
+</div>
+{% endif %}
+
+<!-- Chat messages -->
+<div class="chat-container" id="chat-messages">
+    {% for msg in messages %}
+        {% if msg.role == "customer" %}
+        <div class="chat-message customer-message">
+            <div class="chat-avatar">
+                {% if customer_avatar_b64 %}
+                <img src="data:image/png;base64,{{ customer_avatar_b64 }}" alt="{{ customer_name }}">
+                {% else %}
+                💼
+                {% endif %}
+            </div>
+            <div class="chat-bubble">{{ msg.content }}</div>
+        </div>
+        {% if msg.trust_delta is defined and msg.trust_delta != 0 %}
+        <div class="trust-change trust-change-{{ 'pos' if msg.trust_delta > 0 else 'neg' }}">
+            <span class="text-bold">
+                {{ '▲' if msg.trust_delta > 0 else '▼' }}
+                {{ '+' if msg.trust_delta > 0 else '' }}{{ msg.trust_delta }} trust
+            </span>
+            <span style="opacity:.85;">— {{ msg.trust_reason }}</span>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="chat-message csa-message">
+            <div class="chat-avatar csa-avatar"></div>
+            <div class="chat-bubble">{{ msg.content }}</div>
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<!-- Chat input -->
+{% if not game_over %}
+<div id="chat-input-area">
+    <form class="chat-input-area" hx-post="/chat" hx-target="#chat-messages" hx-swap="beforeend"
+          onsubmit="return onChatSubmit(this);">
+        <textarea name="message" placeholder="Your response to the customer..."
+                  autocomplete="off" autofocus rows="1"
+                  oninput="this.style.height='auto'; this.style.height=this.scrollHeight+'px';"
+                  onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();this.form.requestSubmit();}"></textarea>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+</div>
+{% endif %}
+
+<!-- Bottom controls -->
+<div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+    <a href="/assessment" class="btn btn-secondary btn-sm assess-link">End session &amp; view debrief</a>
+</div>
+{% endblock %}

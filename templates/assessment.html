@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Pitch Arena — Debrief{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="sim-header">
+    <h3>Debrief</h3>
+    <div class="caption">{{ customer_name }} · {{ customer_role }} · {{ company_name }}</div>
+</div>
+
+<hr class="divider">
+
+<!-- Outcome banner -->
+{% set outcome_map = {
+    "success": ("assess-card-green", "✅ Success", "badge-success"),
+    "partial": ("assess-card-blue", "⚠️ Partial success", "badge-warning"),
+    "failure": ("assess-card-red", "❌ Failed", "badge-danger")
+} %}
+{% set card_cls, outcome_label, badge_cls = outcome_map.get(assessment.outcome, ("assess-card-blue", assessment.outcome|title, "badge-warning")) %}
+
+<div class="assess-card {{ card_cls }}" style="padding:20px;">
+    <span class="badge {{ badge_cls }}" style="font-size:13px;">{{ outcome_label }}</span>
+    <p style="font-size:15px; margin:12px 0 0; line-height:1.6;">
+        {{ assessment.outcome_summary }}
+    </p>
+</div>
+
+<!-- Trust trajectory chart -->
+{% if trust_history|length > 1 %}
+<div class="assess-section-title">Trust trajectory</div>
+<canvas id="trustChart" height="120"></canvas>
+{% endif %}
+
+<!-- Key moments -->
+{% if assessment.key_moments %}
+<div class="assess-section-title">Key moments</div>
+{% for moment in assessment.key_moments %}
+{% set impact = moment.get("impact", "neutral") %}
+{% set m_card = {"positive": "assess-card-green", "negative": "assess-card-red", "neutral": "assess-card-blue"}.get(impact, "assess-card-blue") %}
+{% set m_badge = {"positive": "badge-success", "negative": "badge-danger", "neutral": "badge-info"}.get(impact, "badge-info") %}
+{% set delta = moment.get("trust_delta", 0) %}
+{% set delta_str = ("+" ~ delta) if delta >= 0 else delta|string %}
+<div class="assess-card {{ m_card }}">
+    <div style="display:flex; gap:8px; margin-bottom:6px;">
+        <span class="badge {{ m_badge }}">Turn {{ moment.get("turn", "?") }}</span>
+        <span class="badge badge-neutral">{{ delta_str }} trust</span>
+    </div>
+    <p style="margin:0 0 4px;">{{ moment.get("description", "") }}</p>
+    <p class="text-muted" style="font-style:italic;">{{ moment.get("explanation", "") }}</p>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- What the customer was thinking -->
+<div class="assess-section-title">Behind the curtain</div>
+{% if assessment.customer_was_thinking %}
+<div class="assess-card assess-card-purple" style="padding:20px;">
+    <p style="font-style:italic; font-size:14px; line-height:1.6; margin:0 0 12px;">
+        &ldquo;{{ assessment.customer_was_thinking }}&rdquo;
+    </p>
+    <p class="text-muted text-bold">
+        — {{ customer_name }}, {{ customer_role }}
+    </p>
+</div>
+{% endif %}
+
+<!-- Hidden concerns -->
+{% if assessment.hidden_concerns_addressed %}
+<div class="assess-section-title">Intel you found / missed</div>
+{% for concern in assessment.hidden_concerns_addressed %}
+<div class="assess-card">
+    {% if concern.get("addressed", false) %}
+    <span class="badge badge-success">Addressed</span>
+    {% else %}
+    <span class="badge badge-danger">Missed</span>
+    {% endif %}
+    <span style="font-weight:600; margin-left:8px;">{{ concern.get("concern", "") }}</span>
+    <p class="text-muted" style="margin:4px 0 0;">{{ concern.get("how", "Not addressed") }}</p>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- Strengths & Improvements -->
+<div class="assess-grid">
+    <div>
+        <div class="assess-section-title">What worked</div>
+        {% for s in assessment.get("strengths", []) %}
+        <div class="assess-card assess-card-green" style="padding:10px 14px; font-size:14px;">{{ s }}</div>
+        {% endfor %}
+    </div>
+    <div>
+        <div class="assess-section-title">Where you lost ground</div>
+        {% for a in assessment.get("improvement_areas", []) %}
+        <div class="assess-card assess-card-blue" style="padding:10px 14px; font-size:14px;">{{ a }}</div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Coaching tips -->
+{% if assessment.get("coaching_tips") %}
+<div class="assess-section-title">Next time</div>
+{% for tip in assessment.coaching_tips %}
+<div class="assess-card assess-card-blue" style="padding:12px 16px; font-size:14px;">
+    <span class="badge badge-info">Tip {{ loop.index }}</span>
+    <p style="margin:8px 0 0;">{{ tip }}</p>
+</div>
+{% endfor %}
+{% endif %}
+
+<!-- Actions -->
+<hr class="divider">
+<div class="btn-group">
+    <a href="/retry" class="btn btn-secondary">Run it back</a>
+    <a href="/" class="btn btn-secondary">New opponent</a>
+    <a href="/download-report" class="btn btn-secondary" download>Download report</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if trust_history|length > 1 %}
+<script>
+const trustData = {{ trust_history_json|safe }};
+
+function renderTrustChart() {
+    const ctx = document.getElementById('trustChart');
+    if (!ctx) return;
+
+    const labels = trustData.map((_, i) => 'Turn ' + i);
+    const values = trustData.map(s => s.trust_level || 50);
+    const colors = values.map(v => {
+        if (v >= 60) return '#22C55E';
+        if (v >= 40) return '#F59E0B';
+        if (v >= 25) return '#F97316';
+        return '#EF4444';
+    });
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Trust',
+                data: values,
+                borderColor: '#3B82F6',
+                backgroundColor: 'rgba(59,130,246,0.08)',
+                pointBackgroundColor: '#60A5FA',
+                pointRadius: 5,
+                tension: 0.2,
+                fill: true,
+                segment: {
+                    borderColor: (ctx) => {
+                        const val = ctx.p1.parsed.y;
+                        if (val >= 60) return '#22C55E';
+                        if (val >= 40) return '#F59E0B';
+                        if (val >= 25) return '#F97316';
+                        return '#EF4444';
+                    }
+                }
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8888A0' } },
+                x: { grid: { display: false }, ticks: { color: '#8888A0' } }
+            },
+            plugins: {
+                legend: { display: false },
+                annotation: {
+                    annotations: {
+                        engaged: { type: 'line', yMin: 60, yMax: 60, borderColor: 'rgba(34,197,94,0.3)', borderDash: [5,5], borderWidth: 1 },
+                        neutral: { type: 'line', yMin: 40, yMax: 40, borderColor: 'rgba(245,158,11,0.3)', borderDash: [5,5], borderWidth: 1 },
+                        hostile: { type: 'line', yMin: 25, yMax: 25, borderColor: 'rgba(239,68,68,0.3)', borderDash: [5,5], borderWidth: 1 },
+                    }
+                }
+            }
+        }
+    });
+}
+
+renderTrustChart();
+</script>
+{% endif %}
+{% endblock %}

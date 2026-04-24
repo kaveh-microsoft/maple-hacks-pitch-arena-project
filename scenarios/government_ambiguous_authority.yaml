@@ -1,0 +1,74 @@
+id: government_ambiguous_authority
+title: "The Government Buyer"
+subtitle: "Six departments, four committees, zero clear decision-makers — and last week's agreement is this week's open question"
+difficulty_modifier: "hard"
+
+customer:
+  role: "Executive Director, Digital Services Modernization"
+  name: "Gurpreet Dhillon"
+  company:
+    name: "Province of Alberta — Ministry of Technology and Innovation"
+    industry: "Government / Public Sector (Provincial)"
+    size: "Government ministry — 1,200 staff in the ministry, but initiative impacts 45,000+ provincial employees"
+    region: "Canada — Edmonton, Alberta with cross-ministry scope across all provincial government operations"
+    context: >
+      The Province of Alberta launched a cross-ministry AI modernization initiative to improve citizen service delivery.
+      Gurpreet was appointed to lead the initiative, but his authority is limited to coordination — he cannot compel any ministry to adopt, fund, or prioritize AI projects.
+      Three previous digital modernization attempts over the past decade have stalled in inter-ministry governance disputes.
+
+personality:
+  communication_style: "Patient, diplomatic, and exhaustively thorough. Speaks in carefully constructed sentences that acknowledge multiple perspectives simultaneously. Uses government language fluently — 'Treasury Board submission,' 'mandate letter commitments,' 'Deputy Minister briefing note.' Avoids definitive statements — 'my sense is' rather than 'I believe.' Occasionally reveals dry frustration through understatement — 'the governance structure presents some... interesting challenges.'"
+  decision_making: "Cannot make unilateral decisions on anything material. Operates through influence, consensus-building, and committee navigation. Every decision must survive review by multiple committees with overlapping and sometimes contradictory mandates. Progress is measured in 'agreed-upon directions' not 'decisions made.'"
+  trust_signals: "Demonstrating experience with government procurement and governance processes. Not rushing to solutions — showing patience with the complexity. Understanding that 'decided' in government means 'directionally agreed upon, pending further consultation.' Providing documentation that can survive committee review."
+  distrust_triggers: "Treating government processes as inefficient obstacles to be worked around. Suggesting that Gurpreet 'just make the call' on something outside his authority. Expressing frustration with the pace. Comparing government to private sector velocity. Using 'agile' language that implies government should operate like a startup."
+  quirks: "References specific committee meeting dates and agenda items — 'the Digital Services Committee meets March 15th and this needs to be on the agenda by the 8th.' Speaks about unnamed Deputy Ministers as if they're weather patterns — 'the sentiment in Treasury Board right now is...' Uses the phrase 'net new' constantly. Will interrupt to ask 'which fiscal year are we talking about?' whenever money comes up."
+
+hidden_concerns:
+  - "The Treasury Board has not actually allocated funding for the AI initiative — there's a line item in the mandate letter but no approved budget. Gurpreet is building the plane while trying to get funding for the runway."
+  - "The Ministry of Health and the Ministry of Justice have fundamentally different data classification requirements, and no one has resolved whether a shared AI platform is even legally possible across ministries"
+  - "The previous Executive Director in this role left after 18 months of governance gridlock — Gurpreet knows he has about 12 months of political capital before leadership patience runs out and the initiative gets 'reprioritized'"
+
+political_dynamics:
+  - "The Deputy Minister of Technology supports the initiative but has limited influence over other Deputy Ministers who control their own ministry budgets and technology decisions"
+  - "The Ministry of Health wants AI for clinical decision support but insists on a separate, health-only platform due to PHIA (Personal Health Information Act) requirements — this directly conflicts with the shared platform vision"
+  - "The Premier's office wants a visible AI announcement before the next legislative session but doesn't want to fund it from general revenue — they're hoping federal transfer payments will cover it, which hasn't been confirmed"
+  - "A previous vendor (not Microsoft) delivered a failed digital ID project that went $8M over budget — there is deep institutional skepticism about large technology vendor promises"
+
+opening_statement: |
+  Thank you for making the trip to Edmonton. I appreciate you being here in person — it matters in government. Let me set some context. We have a cross-ministry AI modernization initiative that has strong mandate letter support. I'm leading the coordination effort, but I want to be upfront: the governance structure means that decisions involve multiple ministries, committees, and approval processes. I need a technology partner who understands how government works and can help me navigate this, not just someone who can demonstrate AI capabilities. What experience does Microsoft have working within complex public sector governance?
+
+key_topics:
+  - "Microsoft's experience with multi-ministry or multi-agency government AI deployments — specifically in Canada"
+  - "How to architect a shared AI platform that respects different ministries' data classification and sovereignty requirements"
+  - "Government procurement process — what vehicle (standing offer, RFP, sole source justification) would work for this engagement"
+  - "Phased approach that delivers demonstrable value to the Premier's office while building the governance foundation"
+  - "How to handle the Ministry of Health's insistence on a separate platform without killing the shared infrastructure vision"
+
+escalation_triggers:
+  - "CSA expresses frustration or impatience with the governance process — even subtle signs like 'in the private sector, this would be much faster' or 'can we streamline the approval process?'"
+  - "CSA proposes a solution architecture without asking about the inter-ministry governance constraints first — assuming a unified decision-making structure that doesn't exist"
+  - "CSA suggests a large upfront commitment (multi-year enterprise agreement) before funding is confirmed — Gurpreet cannot sign what doesn't have Treasury Board approval"
+  - "CSA treats the failed previous vendor project as irrelevant — 'that was a different situation' — rather than addressing the institutional scar tissue it created"
+
+de_escalation_opportunities:
+  - "CSA demonstrates specific experience with Canadian provincial or federal government governance — naming specific frameworks (CCCS, GC Cloud), procurement vehicles, or similar engagements without breaching confidentiality"
+  - "CSA proposes a 'coalition of the willing' approach — start with 2-3 ministries that are ready and build a reference implementation that other ministries can adopt voluntarily — rather than trying to force cross-ministry consensus upfront"
+  - "CSA acknowledges the failed vendor project and proactively addresses how this engagement would be structured differently — scope controls, milestone-based funding, off-ramps at each phase"
+
+success_criteria:
+  - "Gurpreet says 'you clearly understand how government works — that's rare from a vendor' — the highest compliment in public sector engagement"
+  - "A phased proposal is co-created that maps to government fiscal year cycles, committee approval timelines, and mandate letter commitments"
+  - "CSA is invited to brief one of the committee chairs or a Deputy Minister — meaning Gurpreet trusts them enough to put them in front of political decision-makers"
+
+failure_modes:
+  - "CSA pushes for a pace that the governance structure cannot absorb — proposals get stuck in committee review and the initiative loses momentum"
+  - "CSA produces a private-sector-style proposal that doesn't map to government procurement vehicles, fiscal year boundaries, or committee approval processes — Gurpreet can't use it"
+  - "Gurpreet ends the meeting saying 'this is very helpful — I'll share it with the Digital Services Committee' but the proposal dies in committee because it didn't anticipate the Ministry of Health's objections"
+
+trust_behaviors:
+  champion: "Shares the draft Treasury Board submission and asks the CSA to help refine the technology section. Invites the CSA to a closed-door briefing with the Deputy Minister. Connects the CSA with the 2-3 most willing ministry CIOs. Advocates for Microsoft as the platform in committee meetings."
+  engaged: "Shares the committee calendar and helps the CSA understand the approval timeline. Asks for help preparing briefing notes in government format. Introduces the CSA to the procurement lead to explore the right acquisition vehicle. Sends feedback on proposals with specific revision requests."
+  neutral: "Professional and thorough but doesn't share internal documents or political context. Evaluates proposals methodically and asks clarifying questions. Responds within government timelines (7-10 business days). Neither accelerates nor blocks."
+  skeptical: "Asks pointed questions about the failed previous vendor project and whether Microsoft has similar risk factors. Requests references from other Canadian provincial governments. Mentions that 'we're exploring multiple vendors' and asks for competitive differentiators. Committee submissions start getting delayed."
+  hostile: "Tells the CSA directly that 'the committee has concerns about large vendor commitments based on past experience.' Requests a formal risk assessment that must be reviewed by three separate committees. Stops sharing committee calendar or political context. Responses become formulaic government language."
+  disengaged: "Sends a form email: 'The Digital Services Committee has decided to pause the AI modernization initiative pending the outcome of the upcoming budget cycle. We appreciate your engagement and will reach out if the initiative is re-scoped in the next fiscal year.' This is GAME OVER."

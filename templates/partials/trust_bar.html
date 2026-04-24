@@ -1,0 +1,10 @@
+<!-- Trust bar partial — swapped via OOB on chat responses -->
+<div class="trust-bar">
+    <span class="trust-bar-label">Customer trust</span>
+    <div class="trust-bar-track">
+        <div class="trust-bar-fill" style="width: {{ [trust_level, 2]|max }}%; background: {{ trust_color }};"></div>
+    </div>
+    <span class="trust-bar-value" style="color: {{ trust_color }};">{{ trust_level }}</span>
+    <span class="badge badge-{{ trust_badge_cls }}">{{ trust_label }}</span>
+    <span class="badge badge-neutral">Turn {{ turn }}</span>
+</div>

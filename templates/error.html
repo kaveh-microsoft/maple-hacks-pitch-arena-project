@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Customer Simulator — Error{% endblock %}
+{% block content %}
+<div class="hero-header">
+    <h1>🎯 Customer Simulator</h1>
+    <p>Configuration error</p>
+</div>
+<div class="banner banner-error">
+    <strong>Configuration missing</strong>
+    {% for e in errors %}
+    <div style="margin-top:6px;">• {{ e }}</div>
+    {% endfor %}
+</div>
+{% endblock %}

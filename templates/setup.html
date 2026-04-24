@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Pitch Arena — Briefing{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<div class="hero-header">
+    <h1>⚔️ Pitch Arena</h1>
+    <p>
+        Step into the room. Face the customer. Prove you belong.
+    </p>
+</div>
+
+{% if errors %}
+<div class="banner banner-error">
+    <strong>Configuration missing</strong>
+    {% for e in errors %}
+    <div>{{ e }}</div>
+    {% endfor %}
+</div>
+{% else %}
+
+<form action="/start" method="post" enctype="multipart/form-data" id="setup-form">
+
+    <!-- Loading overlay (hidden until form submit) -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Entering the arena...</div>
+            <div class="loading-subtext">Your opponent is preparing their objections</div>
+        </div>
+    </div>
+
+    <!-- Meeting Context -->
+    <div class="section-header"><span class="icon">💬</span> Briefing</div>
+    <p class="section-desc">
+        Describe the customer meeting, the challenge you're facing,
+        or the skill you want to sharpen.
+    </p>
+    <textarea name="user_context" rows="5"
+        placeholder="Example: Next week I'm meeting with the CISO of a mid-size healthcare company. They're evaluating Azure for AI workloads but worried about data residency."></textarea>
+
+    <!-- Document Upload -->
+    <div class="section-header"><span class="icon">📎</span> Intel</div>
+    <p class="section-desc">
+        Upload decks, proposals, or docs. Your opponent will read and challenge them.
+    </p>
+    <div class="file-upload-area">
+        <input type="file" name="files" id="file-input" multiple
+               accept=".pdf,.pptx,.docx,.txt,.md">
+        <div class="upload-icon">📎</div>
+        <div class="upload-text">Drop files here or click to browse<br>
+            <small>PDF, PPTX, DOCX, TXT, MD</small>
+        </div>
+    </div>
+    <div class="file-list" id="file-list"></div>
+
+    <hr class="divider">
+
+    <!-- Difficulty -->
+    <div class="section-header"><span class="icon">⚡</span> Threat Level</div>
+    <div class="diff-grid">
+        {% for key, opt in difficulties.items() %}
+        <label class="diff-card diff-card-{{ key }}{% if key == selected_difficulty %} selected{% endif %}">
+            <input type="radio" name="difficulty" value="{{ key }}"
+                   {% if key == selected_difficulty %}checked{% endif %}>
+            <div class="diff-icon">{{ opt.icon }}</div>
+            <div class="diff-label">{{ opt.label }}</div>
+            <div class="diff-desc">{{ opt.desc }}</div>
+        </label>
+        {% endfor %}
+    </div>
+
+    <hr class="divider">
+
+    <!-- Choose a Customer -->
+    <div class="section-header"><span class="icon">🧑‍💼</span> Select Your Opponent</div>
+
+    <div id="scenario-list">
+        {% include "partials/scenario_cards.html" %}
+    </div>
+
+</form>
+{% endif %}
+{% endblock %}

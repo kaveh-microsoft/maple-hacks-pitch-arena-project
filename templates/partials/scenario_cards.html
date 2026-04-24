@@ -1,0 +1,30 @@
+{% for s in scenarios %}
+<div class="scenario-card">
+    <div class="persona-card">
+        {% if s.image_url %}
+        <img class="persona-avatar" src="{{ s.image_url }}"
+             data-img-easy="{{ s.image_easy }}"
+             data-img-medium="{{ s.image_medium }}"
+             data-img-hard="{{ s.image_hard }}"
+             alt="{{ s.customer_name }}">
+        {% else %}
+        <div class="persona-avatar-text" style="background: {{ s.color }};">{{ s.initials }}</div>
+        {% endif %}
+        <div style="flex:1;">
+            <div class="persona-name">{{ s.title }}</div>
+            <div class="persona-subtitle">{{ s.subtitle }}</div>
+            <div class="persona-meta">
+                {{ s.industry_icon }} {{ s.customer_name }} &middot;
+                {{ s.customer_role }} &middot;
+                {{ s.company_name }}
+                <span style="opacity:0.5;">({{ s.industry }})</span>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 12px;">
+        <button type="submit" name="scenario_id" value="{{ s.id }}" class="btn btn-primary btn-full">
+            Enter the arena &rarr;
+        </button>
+    </div>
+</div>
+{% endfor %}
